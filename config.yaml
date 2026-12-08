@@ -1,0 +1,123 @@
+# NeuroRoute configuration
+# API keys must NEVER be stored here; use environment variables or a local .env file.
+
+use_mock: false
+
+models:
+  small:
+    provider: groq
+    model: openai/gpt-oss-20b
+    max_tokens: 512
+    temperature: 0.0
+  mid:
+    provider: groq
+    model: openai/gpt-oss-120b
+    max_tokens: 768
+    temperature: 0.0
+  large:
+    provider: gemini
+    model: gemini-4-hydrogen
+    max_tokens: 1024
+    temperature: 0.0
+  verifier:
+    provider: gemini
+    model: gemini-3.8-flash
+    max_tokens: 512
+    temperature: 0.0
+
+# Single-provider fallback if GEMINI_API_KEY is absent (logged in trace & reports)
+single_provider_fallback:
+  large:
+    provider: groq
+    model: openai/gpt-oss-120b
+  verifier:
+    provider: groq
+    model: openai/gpt-oss-120b
+
+# =============================================================================
+# PLACEHOLDER PRICING ENTRIES — NEEDS MANUAL UPDATE
+# Per TRD Sec 4.6, these USD-per-1M-token rates are placeholders. Fill them from
+# each provider's current pricing page and set needs_manual_update: false
+# before reporting any cost numbers.
+# =============================================================================
+pricing_per_million:
+  openai/gpt-oss-20b:
+    input: 0.075
+    output: 0.30
+    needs_manual_update: true
+  openai/gpt-oss-120b:
+    input: 0.15
+    output: 0.60
+    needs_manual_update: true
+  qwen/qwen3.8-27b:
+    input: 0.80
+    output: 4.00
+    needs_manual_update: true
+  llama-3.1-8b-instant:
+    input: 0.05
+    output: 0.08
+    needs_manual_update: true
+  llama-3.3-70b-versatile:
+    input: 0.59
+    output: 0.79
+    needs_manual_update: true
+  gemini-3.8-flash:
+    input: 0.75
+    output: 3.75
+    needs_manual_update: true
+  gemini-4-hydrogen:
+    input: 1.50
+    output: 7.50
+    needs_manual_update: true
+  gemini-4-carbon:
+    input: 4.00
+    output: 20.00
+    needs_manual_update: true
+  gemini-2.5-flash:
+    input: 0.30
+    output: 2.50
+    needs_manual_update: true
+
+embeddings:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  local_files_only: true
+  chunk_size_words: 120
+  chunk_overlap_words: 25
+  top_k: 3
+  retrieval_signal_threshold: 0.32
+
+router:
+  stage1_threshold: 0.60
+  use_llm_fallback: true
+  model_path: data/router_model.pkl
+  max_escalations: 2
+
+confidence:
+  acceptance_threshold: 0.78
+  target_precision: 0.90
+  secondary_temperature: 0.35
+  calibrator_path: data/calibrator.pkl
+  conditional_sample_agreement: true
+  parallel_sample_agreement: true
+  strong_evidence_threshold: 0.85
+
+retry:
+  timeout_seconds: 30.0
+  max_retries: 3
+  base_backoff_seconds: 1.0
+  max_backoff_seconds: 16.0
+
+cache:
+  enabled: true
+  semantic_enabled: true
+  semantic_similarity_threshold: 0.92
+  semantic_ttl_seconds: 3600
+
+budget_defaults:
+  max_cost_usd: 0.01
+  max_latency_ms: 15000.0
+
+storage:
+  db_path: data/neuroroute.db
+  corpus_path: data/corpus.json
+  session_query_limit: 25

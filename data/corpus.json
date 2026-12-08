@@ -1,0 +1,32 @@
+[
+  {
+    "doc_id": "squad_0000",
+    "title": "Apollo_11",
+    "text": "Apollo 11 was the American spaceflight that first landed humans on the Moon. Commander Neil Armstrong and Lunar Module Pilot Buzz Aldrin landed the Apollo Lunar Module Eagle on July 20, 1969, at 20:17 UTC, and Armstrong became the first person to step onto the Moon's surface six hours and 39 minutes later on July 21 at 02:56 UTC."
+  },
+  {
+    "doc_id": "squad_0001",
+    "title": "Eiffel_Tower",
+    "text": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889 as the centerpiece of the 1889 World's Fair."
+  },
+  {
+    "doc_id": "squad_0002",
+    "title": "Photosynthesis",
+    "text": "Photosynthesis is a biological process used by plants, algae, and certain bacteria to convert light energy into chemical energy. In oxygenic photosynthesis, water and carbon dioxide are converted into glucose and oxygen gas inside chloroplasts containing chlorophyll."
+  },
+  {
+    "doc_id": "squad_0003",
+    "title": "Marie_Curie",
+    "text": "Marie Sk\u0142odowska Curie was a Polish and naturalized-French physicist and chemist who conducted pioneering research on radioactivity. She was the first woman to win a Nobel Prize, receiving the Nobel Prize in Physics in 1903 alongside Pierre Curie and Henri Becquerel, and later winning the Nobel Prize in Chemistry in 1911."
+  },
+  {
+    "doc_id": "squad_0004",
+    "title": "Steam_engine",
+    "text": "James Watt's separate condenser design in 1769 dramatically improved the efficiency of the Newcomen steam engine by preventing repeated cooling of the main cylinder. Watt partnered with industrialist Matthew Boulton in Birmingham to manufacture rotary steam engines that powered mills and factories during the Industrial Revolution."
+  },
+  {
+    "doc_id": "squad_0005",
+    "title": "DNA",
+    "text": "Deoxyribonucleic acid (DNA) is a polymer composed of two polynucleotide chains that coil around each other to form a double helix. In 1953, James Watson and Francis Crick proposed the double-helix model of DNA structure using X-ray diffraction data produced by Rosalind Franklin and Raymond Gosling."
+  }
+]

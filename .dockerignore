@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+*.db
+*.sqlite
+*.sqlite3
+data/squad_index/
+data/corpus.json
+eval/results/*
+!eval/results/.gitkeep

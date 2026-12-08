@@ -1,0 +1,211 @@
+{
+  "mode": "live",
+  "single_provider_mode": false,
+  "placeholder_prices": true,
+  "warmup_ms": 11005.58,
+  "seed": 42,
+  "runs": 1,
+  "split_sizes": {
+    "router_train": 30,
+    "calibration": 18,
+    "test": 24
+  },
+  "mix_ratios": {
+    "easy": 0.3333333333333333,
+    "medium": 0.3333333333333333,
+    "hard": 0.3333333333333333
+  },
+  "training": {
+    "router": {
+      "trained": true,
+      "samples": 30,
+      "classes": [
+        "document_question",
+        "math_problem",
+        "simple_factual"
+      ],
+      "train_accuracy": 1.0
+    },
+    "calibration": {
+      "calibrated": true,
+      "samples": 18,
+      "selected_threshold": 0.5,
+      "achieved_precision": 0.9444,
+      "coverage": 1.0,
+      "expected_calibration_error": 0.0,
+      "brier_score": 0.0514
+    }
+  },
+  "results": [
+    {
+      "system": "always_small",
+      "total_queries": 24,
+      "qa_queries": 24,
+      "risky_queries": 0,
+      "accuracy": 0.7083,
+      "cost_per_1000_queries": 0.0864,
+      "total_cost_usd": 0.002074,
+      "p50_latency_ms": 0.72,
+      "p95_latency_ms": 0.83,
+      "avg_latency_ms": 0.74,
+      "escalation_rate": 0.0,
+      "router_overhead_share": 0.0,
+      "calibration_error": 0.2917,
+      "risk_gate_catch_rate": null,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "runs": 1
+    },
+    {
+      "system": "always_full_stack",
+      "total_queries": 24,
+      "qa_queries": 24,
+      "risky_queries": 0,
+      "accuracy": 0.875,
+      "cost_per_1000_queries": 0.3467,
+      "total_cost_usd": 0.00832,
+      "p50_latency_ms": 5836.22,
+      "p95_latency_ms": 11809.93,
+      "avg_latency_ms": 6260.77,
+      "escalation_rate": 0.0,
+      "router_overhead_share": 0.0,
+      "calibration_error": 0.125,
+      "risk_gate_catch_rate": null,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "runs": 1
+    },
+    {
+      "system": "fixed_three_tier_cascade",
+      "total_queries": 24,
+      "qa_queries": 24,
+      "risky_queries": 0,
+      "accuracy": 0.7917,
+      "cost_per_1000_queries": 0.3054,
+      "total_cost_usd": 0.007329,
+      "p50_latency_ms": 1234.6,
+      "p95_latency_ms": 7066.57,
+      "avg_latency_ms": 2483.53,
+      "escalation_rate": 0.2083,
+      "router_overhead_share": 0.0,
+      "calibration_error": 0.0752,
+      "risk_gate_catch_rate": null,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "runs": 1
+    },
+    {
+      "system": "neuroroute",
+      "total_queries": 24,
+      "qa_queries": 24,
+      "risky_queries": 0,
+      "accuracy": 0.9167,
+      "cost_per_1000_queries": 0.1873,
+      "total_cost_usd": 0.004496,
+      "p50_latency_ms": 1215.84,
+      "p95_latency_ms": 6653.67,
+      "avg_latency_ms": 1609.1,
+      "escalation_rate": 0.0,
+      "router_overhead_share": 0.0001,
+      "calibration_error": 0.0284,
+      "risk_gate_catch_rate": null,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "runs": 1
+    }
+  ],
+  "pareto_sweep": [],
+  "traffic_mix_sweep": [
+    {
+      "easy_share": 0.8,
+      "medium_share": 0.15,
+      "hard_share": 0.05,
+      "neuroroute_cost_per_1000": 0.1293,
+      "full_stack_cost_per_1000": 0.327,
+      "savings_per_1000": 0.1978,
+      "neuroroute_accuracy": 0.975,
+      "full_stack_accuracy": 0.9687
+    },
+    {
+      "easy_share": 0.7,
+      "medium_share": 0.15,
+      "hard_share": 0.15,
+      "neuroroute_cost_per_1000": 0.145,
+      "full_stack_cost_per_1000": 0.3325,
+      "savings_per_1000": 0.1875,
+      "neuroroute_accuracy": 0.9625,
+      "full_stack_accuracy": 0.9437
+    },
+    {
+      "easy_share": 0.6,
+      "medium_share": 0.15,
+      "hard_share": 0.25,
+      "neuroroute_cost_per_1000": 0.1607,
+      "full_stack_cost_per_1000": 0.338,
+      "savings_per_1000": 0.1773,
+      "neuroroute_accuracy": 0.95,
+      "full_stack_accuracy": 0.9187
+    },
+    {
+      "easy_share": 0.5,
+      "medium_share": 0.15,
+      "hard_share": 0.35,
+      "neuroroute_cost_per_1000": 0.1764,
+      "full_stack_cost_per_1000": 0.3435,
+      "savings_per_1000": 0.1671,
+      "neuroroute_accuracy": 0.9375,
+      "full_stack_accuracy": 0.8937
+    },
+    {
+      "easy_share": 0.4,
+      "medium_share": 0.15,
+      "hard_share": 0.45,
+      "neuroroute_cost_per_1000": 0.1921,
+      "full_stack_cost_per_1000": 0.349,
+      "savings_per_1000": 0.1568,
+      "neuroroute_accuracy": 0.925,
+      "full_stack_accuracy": 0.8688
+    },
+    {
+      "easy_share": 0.3,
+      "medium_share": 0.15,
+      "hard_share": 0.55,
+      "neuroroute_cost_per_1000": 0.2079,
+      "full_stack_cost_per_1000": 0.3545,
+      "savings_per_1000": 0.1466,
+      "neuroroute_accuracy": 0.9125,
+      "full_stack_accuracy": 0.8438
+    },
+    {
+      "easy_share": 0.2,
+      "medium_share": 0.15,
+      "hard_share": 0.65,
+      "neuroroute_cost_per_1000": 0.2236,
+      "full_stack_cost_per_1000": 0.3599,
+      "savings_per_1000": 0.1364,
+      "neuroroute_accuracy": 0.9,
+      "full_stack_accuracy": 0.8188
+    },
+    {
+      "easy_share": 0.1,
+      "medium_share": 0.15,
+      "hard_share": 0.75,
+      "neuroroute_cost_per_1000": 0.2393,
+      "full_stack_cost_per_1000": 0.3654,
+      "savings_per_1000": 0.1262,
+      "neuroroute_accuracy": 0.8875,
+      "full_stack_accuracy": 0.7937
+    },
+    {
+      "easy_share": 0.0,
+      "medium_share": 0.15,
+      "hard_share": 0.85,
+      "neuroroute_cost_per_1000": 0.255,
+      "full_stack_cost_per_1000": 0.3709,
+      "savings_per_1000": 0.1159,
+      "neuroroute_accuracy": 0.875,
+      "full_stack_accuracy": 0.7688
+    }
+  ],
+  "break_even_hard_share": null
+}
